@@ -208,6 +208,9 @@ pnpm test:watch
 
 # Generate coverage report
 pnpm test:coverage
+
+# Run the same tests on Node.js 18, which Vitest doesn't support
+pnpm test:node18
 ```
 
 ### Building
@@ -276,7 +279,7 @@ docs: update installation instructions
 - Platforms: Ubuntu, Windows, macOS
 - Steps:
   1. Lint check
-  2. Run tests with coverage
+  2. Run tests with coverage (on Node.js 18: the same tests, without coverage)
   3. Upload coverage to Codecov
   4. Build verification
 

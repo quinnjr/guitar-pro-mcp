@@ -36,7 +36,14 @@ jobs:
         run: pnpm run lint
 
       - name: Run tests
+        if: matrix.node-version != '18.x'
         run: pnpm run test:coverage
+
+      # Vitest 4 needs Node.js 20. The same test files run on 18 through
+      # Node's own test runner.
+      - name: Run tests on Node.js 18
+        if: matrix.node-version == '18.x'
+        run: pnpm run test:node18
 
       - name: Upload coverage to Codecov
         if: matrix.os == 'ubuntu-latest' && matrix.node-version == '20.x'
